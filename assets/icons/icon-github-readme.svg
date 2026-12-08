@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Generated from plain-text-dcf.svg by scripts/make-github-readme-icon.py.
+  Do not edit by hand: change the master icon and rerun the script.
+  The master is nested unchanged inside a rounded-corner clip path
+  because GitHub strips CSS from README images.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <clipPath id="github-readme-corners">
+      <rect x="0" y="0" width="256" height="256" rx="56.32" ry="56.32"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#github-readme-corners)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="0" y="0" width="256" height="256">
+  <!-- App icon for Plain Text DCF, approved by the owner on 2026-11-23. -->
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="#F4F4FF"/>
+  <!-- Forecast cash flows that grow each year. -->
+  <rect x="50" y="146" width="30" height="62" rx="5" fill="#A3A3DB"/>
+  <rect x="94" y="122" width="30" height="86" rx="5" fill="#8484CC"/>
+  <rect x="138" y="96" width="30" height="112" rx="5" fill="#6565BD"/>
+  <rect x="182" y="68" width="30" height="140" rx="5" fill="#4D4D9F"/>
+  <!-- Discounting: present values fall further below each later cash flow. -->
+  <path d="M50 92 C100 100 150 140 212 178" fill="none" stroke="#F08A3C" stroke-width="10" stroke-linecap="round"/>
+</svg>
+  </g>
+</svg>
