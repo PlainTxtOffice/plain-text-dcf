@@ -1,9 +1,9 @@
 ---
-last_updated: 2026-12-07
-version: 5.5.1
+last_updated: 2026-12-09
+version: 5.6.1
 product_versions:
-  ios: "1.0.0"
-  android: "1.0.1"
+  ios: "1.2.0"
+  android: "1.2.0"
 generated_from: "dev-docs/specs/USER_MANUAL_SPEC.instructions.md"
 ---
 
@@ -170,9 +170,9 @@ Account and help commands are in these places:
 
 | Platform | Where | Commands |
 | --- | --- | --- |
-| iOS | **Options** (**⋯**) menu at the top right | **Get Premium** (without Premium), **New Valuation**, **Save Valuation** (with Premium), **How It Works**, **Restore Purchases**, **Manage Subscription**, **Send Feedback**, **Privacy Policy** |
+| iOS | **Options** (**⋯**) menu at the top right | **Get Premium** (without Premium), **New Valuation**, **Save Valuation** (with Premium), **User Guide**, **Restore Purchases**, **Manage Subscription**, **Send Feedback**, **Privacy Policy** |
 | iOS | Top left of the screen | **Saved Valuations** |
-| Android | **Options** (**⋮**) menu at the top right | **Get Premium** (without Premium), **New valuation**, **Save valuation** (with Premium), **How it works**, **Restore purchases**, **Manage subscription**, **Send feedback**, **Privacy policy** |
+| Android | **Options** (**⋮**) menu at the top right | **Get Premium** (without Premium), **New valuation**, **Save valuation** (with Premium), **User Guide**, **Restore purchases**, **Manage subscription**, **Send feedback**, **Privacy policy** |
 | Android | Top right of the screen, beside **Options** | **Saved** |
 
 <!-- Verified from: platform/ios/PlainTextDCF/UI/DcfScreen.swift [DcfScreen.toolbarContent] -->
@@ -180,8 +180,17 @@ Account and help commands are in these places:
 
 ### Find Help
 
-**How It Works** (**How it works** on Android) explains the model's
-assumptions. For anything else, use **Send Feedback** (**Send feedback** on
+Tap the name of an input on the form, such as **High-growth rate** or **Fade
+years**, to see a short definition in a popup. The names have a dotted
+underline. Tap anywhere else to close the popup. Tapping the value, or the
+space beside or below it, still starts editing. With Premium, **Discounting**
+and **Terminal value** under **Model** show definitions the same way.
+
+**User Guide** opens a page inside the app that
+explains the model and its formulas, works through the **Load Example** values
+step by step, describes each Premium tool, and defines the terms the form
+uses. Close it with **Done** on iOS or the back arrow on Android. For anything
+else, use **Send Feedback** (**Send feedback** on
 Android); see [Send Feedback](#send-feedback).
 
 ## Everyday Tasks
@@ -210,6 +219,13 @@ if amounts are in millions, enter shares in millions too.
    | Debt & senior claims | Debt and other claims ranked ahead of shareholders. Starts at 0. |
    | Diluted shares | The share count, including options and convertibles. Must be above zero. |
 
+   With **Premium**, tap **Look up diluted shares** and enter the ticker. The
+   lookup uses the latest period with a reported US-GAAP weighted-average
+   diluted share count in an SEC Form 10-Q or 10-K, including amendments. Review
+   the company, reporting period and filing, then choose the scale of your cash
+   flows before applying the value. For example, 125,000,000 shares becomes 125
+   when amounts are in millions. You can also enter shares manually.
+
 1. Optionally type a **Name**. With Premium you can also type a
    **Share price** and choose the **Model** conventions; see
    [Compare with a Share Price](#compare-with-a-share-price) and
@@ -219,9 +235,12 @@ if amounts are in millions, enter shares in millions too.
 
 1. Tap **Calculate DCF**.
 
-Type numbers with a decimal point. Commas may group thousands, as in
-`1,234.5`, and a leading `+` or `-` is allowed. Rates are percentages, so type
-`8` for 8%.
+Type numbers with a decimal point. A leading `+` or `-` is allowed. The amount
+fields (**Latest annual FCFF**, **Cash & non-operating assets**, **Debt &
+senior claims**, **Diluted shares**, and **Share price**) group their thousands
+with commas as you type, so `1234567.5` shows as `1,234,567.5`. Other fields
+accept commas that group thousands too. Rates are percentages, so type `8` for
+8%.
 
 The result shows the **Estimated value per share** in large type, then
 **Equity value**, **Enterprise value**, **PV of forecast**, **Terminal value**,
@@ -250,7 +269,7 @@ iOS in red with a warning symbol.
 
 ### Try the Example
 
-Tap **Load Example** (**Load example** on Android) at the top of the
+Tap **Load Example** at the top of the
 **Forecast** section, then **Calculate DCF**. The example fills in FCFF 100,
 high growth 5% for 5 years, 5 fade years, terminal growth 2%, a discount rate
 of 10%, cash 50, debt 200, and 10 diluted shares. Loading the example replaces
@@ -322,7 +341,7 @@ the cost of equity, the cost of debt, and how the company is financed.
    - **Debt share**: type the **Debt share of capital** in percent, such as a
      long-run target.
 
-1. Tap **Use as Discount Rate** (**Use as discount rate** on Android). The rate,
+1. Tap **Use as Discount Rate**. The rate,
    rounded to two decimal places, replaces the discount rate in the form.
 
 The **Result** section updates as you type and shows the **WACC**, the
@@ -402,7 +421,7 @@ bold on a shaded background, is your base case. A dash marks a combination the
 model cannot use, such as terminal growth at or above the discount rate. A grid
 too wide for the screen scrolls sideways.
 
-Tap **Customize grid** to change it:
+Tap **Customize Grid** to change it:
 
 | Setting | Choices |
 | --- | --- |
@@ -445,8 +464,7 @@ active.
 **New Valuation** (**New valuation** on Android) in the **Options** menu clears
 the form, with or without Premium. With Premium, if the valuation on screen has
 unsaved changes, opening another or starting a new one first asks whether to
-**Save and Continue**, **Discard Changes**, or **Cancel** (**Save and
-continue**, **Discard changes**, or **Cancel** on Android).
+**Save and Continue**, **Discard Changes**, or **Cancel**.
 
 <!-- Verified from: platform/ios/PlainTextDCF/Application/RunLibrary.swift [RunLibrary.save, RunLibrary.duplicate, RunLibrary.delete] -->
 <!-- Verified from: platform/ios/PlainTextDCF/UI/SavedRunsView.swift [SavedRunsView] -->
@@ -559,12 +577,12 @@ sheet.
 
 | Command | Platform | What it does |
 | --- | --- | --- |
-| **How It Works** / **How it works** | Both | Explains the model's assumptions. |
+| **User Guide** | Both | Explains the model, its formulas, and its terms, with a worked example. |
 | **Restore Purchases** / **Restore purchases** | Both | Checks the store for an existing subscription. |
 | **Manage Subscription** / **Manage subscription** | Both | Opens the store's subscription settings. |
 | **Send Feedback** / **Send feedback** | Both | Opens an email draft or the contact form. |
 | **Privacy Policy** / **Privacy policy** | Both | Opens the privacy policy in your browser. |
-| **Load Example** / **Load example** | Both | Fills the form with sample values. |
+| **Load Example** | Both | Fills the form with sample values. |
 | **Calculate DCF** | Both | Calculates the valuation. |
 | **Copy** | Both | Copies the report as text. |
 | **Calculate WACC** | Both, Premium | Opens the screen that calculates the discount rate. |
@@ -620,7 +638,7 @@ holds it.
 | `Exit multiple must be greater than 0 and no greater than 1,000.` appears | **Terminal value** is **Exit multiple** and the multiple is out of range. | Enter a multiple such as `12`. |
 | The **Calculate WACC** screen shows `Fill in every value above to see the rate.` | A value the chosen weights need is empty. | Fill in each field, or switch **Weights from**. |
 | The **Calculate WACC** screen shows a range message, such as `Beta must be from -10 to 10.` or `Tax rate must be from 0% to below 100%.` | A value is outside what the calculation accepts. | Enter a value in the range shown. |
-| **Use as Discount Rate** (**Use as discount rate** on Android) is unavailable | The calculated rate is not greater than 0% and no greater than 100%. | Check the inputs; the model needs a discount rate in that range. |
+| **Use as Discount Rate** is unavailable | The calculated rate is not greater than 0% and no greater than 100%. | Check the inputs; the model needs a discount rate in that range. |
 | `Share price must be greater than zero, or blank to leave it out.` appears | The share price is zero or negative. | Enter the market price, or clear the field. |
 | `Valuations cannot be kept on this device right now. They will be lost when the app closes.` appears | The app could not open its storage. | Share or export anything you need, then restart the app. |
 | Value per share is negative | Debt and claims exceed the modeled value. | Check the inputs. The note under the result explains this case. |

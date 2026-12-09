@@ -1,4 +1,4 @@
-<!-- last_updated: 2026-12-07 -->
+<!-- last_updated: 2026-12-09 -->
 <!-- Authoring guidance: dev-docs/specs/README_SPEC.instructions.md -->
 <!-- rumdl-disable MD033 MD041 -->
 <p align="center">
@@ -43,11 +43,17 @@ method.
   yearly forecast of growth, cash flow, and present value.
 - Copy the full valuation report as text.
 - Load example values to see how the model works.
+- Read the built-in User Guide: the model and its formulas, a worked example,
+  the Premium tools, and a list of terms.
+- Tap an input's name on the form to see a short definition.
+- Type amounts and see their thousands grouped with commas, as in 1,234,567.5.
 - Calculate in decimal to 28 significant digits. Values you enter never leave
   the device unless you copy or share them.
 - Share the report as text. The app keeps the form as you left it.
 - **Paid Premium subscription · Android:** a monthly or yearly auto-renewing
   subscription, sold through Google Play, adds the tools below.
+  - Look up reported weighted-average diluted shares by ticker in SEC filings
+    and apply the count in the same scale as your cash flows.
   - Calculate the discount rate as a WACC from the cost of equity, the
     after-tax cost of debt, and the capital structure.
   - Enter a share price to see upside, margin of safety, and a reverse DCF
@@ -73,7 +79,7 @@ method.
 
 | Platform | Download | Notes |
 | --- | --- | --- |
-| Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintextdcf) | Version 1.0.1. Requires Android 8.0 or later. |
+| Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintextdcf) | Version 1.2.0. Requires Android 8.0 or later. |
 
 ## User Manual
 
