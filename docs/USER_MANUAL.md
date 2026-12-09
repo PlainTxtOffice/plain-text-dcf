@@ -11,7 +11,7 @@ generated_from: "dev-docs/specs/USER_MANUAL_SPEC.instructions.md"
 
 ## Overview
 
-Plain Text DCF is a discounted cash flow (DCF) calculator. You enter a company's
+PlainTextDCF is a discounted cash flow (DCF) calculator. You enter a company's
 latest free cash flow to the firm (FCFF), how fast you expect it to grow, a
 discount rate, and a few balance-sheet figures. The app estimates enterprise
 value, equity value, and value per share, and shows a yearly forecast table. It
@@ -23,7 +23,7 @@ for the discount rate, a comparison with a share price, a reverse DCF, a
 sensitivity grid, a mid-year and an exit-multiple model, saved valuations, and
 CSV export.
 
-Plain Text DCF is for investors, students, and analysts who want to try
+PlainTextDCF is for investors, students, and analysts who want to try
 valuation assumptions on a phone or tablet. Results are estimates from your
 assumptions, not price predictions or investment advice.
 
@@ -35,9 +35,9 @@ assumptions, not price predictions or investment advice.
 <!-- Verified from: platform/android/app/src/main/java/com/plaintxtoffice/plaintextdcf/domains/valuation/DcfAnalysis.kt [DcfAnalysis] -->
 <!-- Verified from: platform/android/app/src/main/java/com/plaintxtoffice/plaintextdcf/application/RunLibrary.kt [RunLibrary] -->
 
-On both platforms the calculator is free. **Premium** is a paid monthly or
-yearly auto-renewing subscription, sold through the App Store on iOS and Google
-Play on Android, that unlocks the analysis tools above.
+On both platforms the calculator needs no purchase. **Premium** is a paid
+monthly or yearly auto-renewing subscription, sold through the App Store on iOS
+and Google Play on Android, that unlocks the analysis tools above.
 
 | Platform | Interface | Version |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ the App Store or Google Play.
 <!-- Verified from: platform/ios/PlainTextDCF.xcodeproj/project.pbxproj [IPHONEOS_DEPLOYMENT_TARGET] -->
 <!-- Verified from: platform/android/app/build.gradle.kts [minSdk] -->
 
-### Install Plain Text DCF
+### Install PlainTextDCF
 
 On Android, install the app from
 [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintextdcf).
@@ -80,8 +80,8 @@ permissions; the Google Play billing library adds billing and internet access.
 
 ### Subscribe
 
-The calculator is free, and a subscription unlocks **Premium**. Each plan shows
-its price and billing period as the store supplies it.
+The calculator needs no purchase, and a subscription unlocks **Premium**. Each
+plan shows its price and billing period as the store supplies it.
 
 1. Open the Premium offer: tap **Get Premium** in the **Options** menu, or any
    control marked with a lock and **Premium**.
@@ -110,13 +110,13 @@ plan is active, Android's **Subscribe** buttons stay disabled.
 If you already subscribed, for example on another device or before
 reinstalling, restore it instead of buying again.
 
-1. Open Plain Text DCF.
+1. Open PlainTextDCF.
 1. Tap **Restore Purchases** (**Restore purchases** on Android) in the
    **Options** menu or on the Premium offer.
 
 On iOS, the App Store may ask you to sign in. If no subscription is found, the
 Premium offer opens and shows
-`No active Plain Text DCF Premium subscription was found for this Apple Account.`
+`No active PlainTextDCF Premium subscription was found for this Apple Account.`
 On Android, without an active subscription the Premium offer opens and shows
 what Google Play reported.
 
@@ -125,23 +125,23 @@ what Google Play reported.
 
 ## Starting the Program
 
-### Start Plain Text DCF
+### Start PlainTextDCF
 
-Tap **Plain Text DCF** on the Home Screen or in the app launcher. The DCF form
+Tap **PlainTextDCF** on the Home Screen or in the app launcher. The DCF form
 opens at once.
 
 On iOS, a Premium subscription is checked from App Store records kept on the
 device, so Premium keeps working offline until the subscription period ends.
 On Android, the app asks Google Play each time the screen opens and keeps no
 record of its own, so the Premium tools need Google Play to confirm the
-subscription. The free calculator works without it.
+subscription. The calculator works without it.
 
 <!-- Verified from: platform/ios/PlainTextDCF/PlainTextDCFApp.swift [PlainTextDCFApp] -->
 <!-- Verified from: platform/ios/PlainTextDCF/UI/DcfScreen.swift [DcfScreen.content] -->
 <!-- Verified from: platform/android/app/src/main/java/com/plaintxtoffice/plaintextdcf/DcfActivity.kt [onStart, isPremium] -->
 <!-- Verified from: platform/android/app/src/main/java/com/plaintxtoffice/plaintextdcf/application/SubscriptionAccess.kt [SubscriptionAccess.refresh] -->
 
-### Quit Plain Text DCF
+### Quit PlainTextDCF
 
 The app has no quit command. Leave it as you leave any app. The form is kept as
 you left it and returns the next time you open the app.
@@ -197,8 +197,8 @@ Android); see [Send Feedback](#send-feedback).
 
 ### Value a Company
 
-This is free on both platforms. Use one currency and one scale for every amount:
-if amounts are in millions, enter shares in millions too.
+This needs no purchase on either platform. Use one currency and one scale for
+every amount: if amounts are in millions, enter shares in millions too.
 
 1. Fill in the **Forecast** section:
 
@@ -556,7 +556,7 @@ with the share price when one was entered, and the sensitivity grid.
 After calculating, use the buttons under the result:
 
 - **Share** opens the share sheet with the same plain-text report that **Copy**
-  copies. It is free.
+  copies. It needs no purchase.
 - **CSV** is part of Premium (paid, not yet released). It opens the share
   sheet with a CSV file for a spreadsheet, named after
   the valuation, such as `acme-corp-dcf.csv`. It holds your assumptions, the
@@ -659,11 +659,11 @@ holds it.
 
 ## FAQ
 
-### Is there a free version?
+### Do I Have to Pay to Use the App?
 
-Yes, on both platforms: the calculator, its results, the yearly forecast,
-**Copy**, and **Share** are free, and the Premium subscription adds the
-analysis tools.
+No, on either platform: the calculator, its results, the yearly forecast,
+**Copy**, and **Share** need no purchase. The paid Premium subscription adds
+the analysis tools.
 
 ### Does a subscription on iOS work on Android?
 
