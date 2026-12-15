@@ -1,9 +1,9 @@
 ---
-last_updated: 2026-12-09
-version: 5.6.1
+last_updated: 2026-12-15
+version: 5.7.0
 product_versions:
-  ios: "1.2.0"
-  android: "1.2.0"
+  ios: "1.3.0"
+  android: "1.3.0"
 generated_from: "dev-docs/specs/USER_MANUAL_SPEC.instructions.md"
 ---
 
@@ -41,8 +41,8 @@ and Google Play on Android, that unlocks the analysis tools above.
 
 | Platform | Interface | Version |
 | --- | --- | --- |
-| iOS (iPhone and iPad) | Touch app | 1.0.0 |
-| Android | Touch app | 1.0.1 |
+| iOS (iPhone and iPad) | Touch app | 1.3.0 |
+| Android | Touch app | 1.3.0 |
 
 <!-- Verified from: platform/ios/PlainTextDCF.xcodeproj/project.pbxproj [MARKETING_VERSION, TARGETED_DEVICE_FAMILY] -->
 <!-- Verified from: platform/ios/PlainTextDCF/Application/SubscriptionAccess.swift [SubscriptionProducts] -->
@@ -153,9 +153,10 @@ you left it and returns the next time you open the app.
 ## Getting Around
 
 The app has one main screen: the DCF form, with a **Name** field at the top,
-**Forecast**, **Balance sheet**, **Market**, and **Model** sections, and
+**Forecast**, **Balance Sheet**, **Market**, and **Model** sections, and
 **Calculate DCF**. **Calculate DCF** stays at the bottom of the screen however
 far the form is scrolled, and calculating scrolls the form to the **Result**.
+A **Send Feedback** button is at the bottom of the form.
 The **Saved Valuations** button at the top left on iOS, or **Saved** at the top
 right on Android, opens the list of valuations saved on the device.
 
@@ -170,9 +171,9 @@ Account and help commands are in these places:
 
 | Platform | Where | Commands |
 | --- | --- | --- |
-| iOS | **Options** (**⋯**) menu at the top right | **Get Premium** (without Premium), **New Valuation**, **Save Valuation** (with Premium), **User Guide**, **Restore Purchases**, **Manage Subscription**, **Send Feedback**, **Privacy Policy** |
+| iOS | **Options** (**⋯**) menu at the top right | **Get Premium** (without Premium), **New Valuation**, **Save Valuation** (with Premium), **User Guide**, **Restore Purchases**, **Manage Subscription**, **Send Feedback**, **Settings**, **Privacy Policy** |
 | iOS | Top left of the screen | **Saved Valuations** |
-| Android | **Options** (**⋮**) menu at the top right | **Get Premium** (without Premium), **New valuation**, **Save valuation** (with Premium), **User Guide**, **Restore purchases**, **Manage subscription**, **Send feedback**, **Privacy policy** |
+| Android | **Options** (**⋮**) menu at the top right | **Get Premium** (without Premium), **New valuation**, **Save valuation** (with Premium), **User Guide**, **Restore purchases**, **Manage subscription**, **Send Feedback**, **Privacy policy**, **Settings** |
 | Android | Top right of the screen, beside **Options** | **Saved** |
 
 <!-- Verified from: platform/ios/PlainTextDCF/UI/DcfScreen.swift [DcfScreen.toolbarContent] -->
@@ -180,18 +181,17 @@ Account and help commands are in these places:
 
 ### Find Help
 
-Tap the name of an input on the form, such as **High-growth rate** or **Fade
-years**, to see a short definition in a popup. The names have a dotted
+Tap the name of an input on the form, such as **High-Growth Rate** or **Fade
+Years**, to see a short definition in a popup. The names have a dotted
 underline. Tap anywhere else to close the popup. Tapping the value, or the
 space beside or below it, still starts editing. With Premium, **Discounting**
-and **Terminal value** under **Model** show definitions the same way.
+and **Terminal Value** under **Model** show definitions the same way.
 
 **User Guide** opens a page inside the app that
 explains the model and its formulas, works through the **Load Example** values
 step by step, describes each Premium tool, and defines the terms the form
 uses. Close it with **Done** on iOS or the back arrow on Android. For anything
-else, use **Send Feedback** (**Send feedback** on
-Android); see [Send Feedback](#send-feedback).
+else, use **Send Feedback**; see [Send Feedback](#send-feedback).
 
 ## Everyday Tasks
 
@@ -204,20 +204,20 @@ every amount: if amounts are in millions, enter shares in millions too.
 
    | Field | What to enter |
    | --- | --- |
-   | Latest annual FCFF | The most recent year's free cash flow to the firm, before debt payments. Must be positive. |
-   | High-growth rate | Yearly growth during the high-growth years, in percent. |
-   | High-growth years | A whole number from 1 to 30. Starts at 5. |
-   | Fade years | A whole number from 0 to 30. Starts at 0. Use 0 for no fade. |
-   | Terminal growth | Growth that continues forever after the forecast, in percent. Must be below the discount rate. |
-   | Discount rate (WACC) | The weighted average cost of capital, in percent. |
+   | Latest Annual Cash Flow | The most recent year's cash flow. The model is built for free cash flow to the firm (FCFF), before debt payments, but you can enter another measure. Must be positive. |
+   | High-Growth Rate | Yearly growth during the high-growth years, in percent. |
+   | High-Growth Years | A whole number from 1 to 30. Starts at 5. |
+   | Fade Years | A whole number from 0 to 30. Starts at 0. Use 0 for no fade. |
+   | Terminal Growth | Growth that continues forever after the forecast, in percent. Must be below the discount rate. |
+   | Discount Rate (WACC) | The weighted average cost of capital, in percent. |
 
-1. Fill in the **Balance sheet** section:
+1. Fill in the **Balance Sheet** section:
 
    | Field | What to enter |
    | --- | --- |
-   | Cash & non-operating assets | Cash and other assets the forecast does not cover. Starts at 0. |
-   | Debt & senior claims | Debt and other claims ranked ahead of shareholders. Starts at 0. |
-   | Diluted shares | The share count, including options and convertibles. Must be above zero. |
+   | Cash and Cash Equivalents | Cash, cash equivalents and other assets the forecast does not cover. Starts at 0. |
+   | Debt & Senior Claims | Debt and other claims ranked ahead of shareholders. Starts at 0. |
+   | Diluted Shares | The share count, including options and convertibles. Must be above zero. |
 
    With **Premium**, tap **Look up diluted shares** and enter the ticker. The
    lookup uses the latest period with a reported US-GAAP weighted-average
@@ -227,7 +227,7 @@ every amount: if amounts are in millions, enter shares in millions too.
    when amounts are in millions. You can also enter shares manually.
 
 1. Optionally type a **Name**. With Premium you can also type a
-   **Share price** and choose the **Model** conventions; see
+   **Share Price** and choose the **Model** conventions; see
    [Compare with a Share Price](#compare-with-a-share-price) and
    [Choose the Model Conventions](#choose-the-model-conventions). You can also
    build the discount rate instead of typing it; see
@@ -235,23 +235,31 @@ every amount: if amounts are in millions, enter shares in millions too.
 
 1. Tap **Calculate DCF**.
 
-Type numbers with a decimal point. A leading `+` or `-` is allowed. The amount
-fields (**Latest annual FCFF**, **Cash & non-operating assets**, **Debt &
-senior claims**, **Diluted shares**, and **Share price**) group their thousands
-with commas as you type, so `1234567.5` shows as `1,234,567.5`. Other fields
-accept commas that group thousands too. Rates are percentages, so type `8` for
+Each input shows the keyboard that fits it and ignores characters it never
+takes. **High-Growth Years** and **Fade Years** take digits only. **High-Growth
+Rate** and **Terminal Growth** may be negative, so they also take a leading
+`+` or `-`, as do **Risk-Free Rate**, **Beta** and **Additional Premium** in
+[Calculate WACC](#calculate-wacc). Every other input takes digits and a decimal
+point.
+
+Type numbers with a decimal point. The amount
+fields (**Latest Annual Cash Flow**, **Cash and Cash Equivalents**, **Debt &
+Senior Claims**, **Diluted Shares**, and **Share Price**) group their thousands
+with commas as you type, so `1234567.5` shows as `1,234,567.5`.
+Rates are percentages, so type `8` for
 8%.
 
-The result shows the **Estimated value per share** in large type, then
-**Equity value**, **Enterprise value**, **PV of forecast**, **Terminal value**,
-**PV of terminal value**, and the **Yearly forecast** table with each year's
-growth, FCFF, and present value (**PV**). Amounts show two decimal places with
-comma grouping. Changing any field clears the result until you calculate again.
+The result shows the **Estimated Value per Share** in large type, then
+**Equity Value**, **Enterprise Value**, **PV of Forecast**, **Terminal Value**,
+**PV of Terminal Value**, and the **Yearly Forecast** table with each year's
+growth, **Cash Flow**, and present value (**PV**). Amounts show two decimal
+places with comma grouping. Changing any field clears the result until you
+calculate again.
 
-A **Value breakdown** section also shows **Terminal share of value**,
+A **Value Breakdown** section also shows **Terminal Share of Value**,
 the part of enterprise value that comes from the terminal value, and a
-cross-check: the **Implied exit multiple** (terminal value divided by the final
-year's FCFF) or, with an exit multiple, the **Implied terminal growth**. A
+cross-check: the **Implied Exit Multiple** (terminal value divided by the final
+year's cash flow) or, with an exit multiple, the **Implied Terminal Growth**. A
 **Sensitivity** section follows, which is part of Premium; see
 [Read the Sensitivity Grid](#read-the-sensitivity-grid).
 
@@ -269,13 +277,14 @@ iOS in red with a warning symbol.
 
 ### Try the Example
 
-Tap **Load Example** at the top of the
-**Forecast** section, then **Calculate DCF**. The example fills in FCFF 100,
-high growth 5% for 5 years, 5 fade years, terminal growth 2%, a discount rate
-of 10%, cash 50, debt 200, and 10 diluted shares. Loading the example replaces
-what you typed. The example also fills in a share price of 120 and an exit
-multiple of 12 for the Premium tools; the exit multiple is used only when
-**Terminal value** is set to **Exit multiple**.
+Tap **Load Example** at the top of the **Forecast** section, then
+**Calculate DCF**. The example fills in cash flow 100, high growth 5% for 5
+years, 5 fade years, terminal growth 2%, a discount rate of 10%, cash 50, debt
+200, and 10 diluted shares. Loading the example replaces the values you typed,
+so the app asks first: tap **Load Example** to go on or **Cancel** to keep your
+values. On a blank form it does not ask. The example also fills in a share price
+of 120 and an exit multiple of 12 for the Premium tools; the exit multiple is
+used only when **Terminal Value** is set to **Exit Multiple**.
 
 <!-- Verified from: platform/ios/PlainTextDCF/Application/Workspace.swift [Workspace.example] -->
 <!-- Verified from: platform/android/app/src/main/java/com/plaintxtoffice/plaintextdcf/application/Workspace.kt [Workspace.EXAMPLE] -->
@@ -284,8 +293,8 @@ multiple of 12 for the Premium tools; the exit multiple is used only when
 
 The model is a two-stage FCFF valuation with end-of-year cash flows:
 
-1. Starting from the latest annual FCFF, each high-growth year grows the cash
-   flow by the high-growth rate.
+1. Starting from the latest annual cash flow, each high-growth year grows the
+   cash flow by the high-growth rate.
 1. Over the fade years, growth steps down by equal amounts each year, reaching
    terminal growth in the last fade year. With 0 fade years, growth stays at
    the high-growth rate for the whole forecast.
@@ -296,7 +305,7 @@ The model is a two-stage FCFF valuation with end-of-year cash flows:
    discounted from the end of the forecast.
 1. Enterprise value is the present value of the forecast plus the present value
    of the terminal value.
-1. Equity value is enterprise value plus cash and non-operating assets, minus
+1. Equity value is enterprise value plus cash and cash equivalents, minus
    debt and senior claims. Value per share is equity value divided by diluted
    shares.
 
@@ -316,36 +325,36 @@ describe.
 
 ### Calculate WACC
 
-**Paid: Premium, not yet released.** You can always type the
-**Discount rate (WACC)** yourself. With Premium, the app can calculate it from
+**Paid: Premium, released on Android only.** You can always type the
+**Discount Rate (WACC)** yourself. With Premium, the app can calculate it from
 the cost of equity, the cost of debt, and how the company is financed.
 
 1. Tap **Calculate WACC** under the discount rate.
 
-1. Fill in the **Cost of equity** section:
+1. Fill in the **Cost of Equity** section:
 
    | Field | What to enter |
    | --- | --- |
-   | Risk-free rate | The yield on a long-term government bond, in percent. |
+   | Risk-Free Rate | The yield on a long-term government bond, in percent. |
    | Beta | How strongly the stock moves with the market; 1 moves with it. |
-   | Equity risk premium | The extra return investors expect from stocks over the risk-free rate, in percent. |
-   | Additional premium | Any further premium, such as for size or country, in percent. Starts at 0. |
+   | Equity Risk Premium | The extra return investors expect from stocks over the risk-free rate, in percent. |
+   | Additional Premium | Any further premium, such as for size or country, in percent. Starts at 0. |
 
-1. Fill in the **Cost of debt** section with the **Pre-tax cost of debt**, the
-   interest rate the company pays, and its **Tax rate**, both in percent.
+1. Fill in the **Cost of Debt** section with the **Pre-Tax Cost of Debt**, the
+   interest rate the company pays, and its **Tax Rate**, both in percent.
 
-1. Under **Capital structure**, choose **Weights from**:
-   - **Market values**: type the **Market value of equity** and the
-     **Market value of debt**, in the same currency and scale. The debt starts
-     from the form's **Debt & senior claims** when you have typed one.
-   - **Debt share**: type the **Debt share of capital** in percent, such as a
+1. Under **Capital Structure**, choose **Weights From**:
+   - **Market Values**: type the **Market Value of Equity** and the
+     **Market Value of Debt**, in the same currency and scale. The debt starts
+     from the form's **Debt & Senior Claims** when you have typed one.
+   - **Debt Share**: type the **Debt Share of Capital** in percent, such as a
      long-run target.
 
 1. Tap **Use as Discount Rate**. The rate,
    rounded to two decimal places, replaces the discount rate in the form.
 
 The **Result** section updates as you type and shows the **WACC**, the
-**Cost of equity**, the **After-tax cost of debt**, and the
+**Cost of Equity**, the **After-Tax Cost of Debt**, and the
 **Equity / debt weight**:
 
 - Cost of equity = risk-free rate + beta × equity risk premium + additional
@@ -368,21 +377,21 @@ leaves them out.
 
 ### Choose the Model Conventions
 
-**Paid: Premium, not yet released.** The **Model** section of the form sets
-two conventions. Both start at the model described above, and each saved
+**Paid: Premium, released on Android only.** The **Model** section of the form
+sets two conventions. Both start at the model described above, and each saved
 valuation keeps its own choices. Without Premium the valuation always uses
-**End of year** and **Perpetual growth**, whatever was chosen before.
+**End of Year** and **Perpetual Growth**, whatever was chosen before.
 
 | Setting | Choice | What it does |
 | --- | --- | --- |
-| **Discounting** | **End of year** | Each year's cash flow arrives at the end of the year. |
-| **Discounting** | **Mid-year** | Cash arrives through the year, on average half a year sooner. Each present value is larger by the square root of one plus the discount rate. |
-| **Terminal value** | **Perpetual growth** | FCFF grows at terminal growth forever. Terminal growth must be below the discount rate. |
-| **Terminal value** | **Exit multiple** | The terminal value is the **Exit multiple** times the final forecast year's FCFF. |
+| **Discounting** | **End of Year** | Each year's cash flow arrives at the end of the year. |
+| **Discounting** | **Mid-Year** | Cash arrives through the year, on average half a year sooner. Each present value is larger by the square root of one plus the discount rate. |
+| **Terminal Value** | **Perpetual Growth** | Cash flow grows at terminal growth forever. Terminal growth must be below the discount rate. |
+| **Terminal Value** | **Exit Multiple** | The terminal value is the **Exit Multiple** times the final forecast year's cash flow. |
 
-Choosing **Exit multiple** adds an **Exit multiple** field to the **Forecast**
+Choosing **Exit Multiple** adds an **Exit Multiple** field to the **Forecast**
 section. Terminal growth then only sets where the fade ends, so it may be at or
-above the discount rate. With **Mid-year** discounting, a perpetual-growth
+above the discount rate. With **Mid-Year** discounting, a perpetual-growth
 terminal value is moved half a year sooner like the forecast years; an
 exit-multiple terminal value is discounted from the end of the last year.
 
@@ -393,18 +402,18 @@ exit-multiple terminal value is discounted from the end of the last year.
 
 ### Compare with a Share Price
 
-**Paid: Premium, not yet released.** Type the current market price in
-**Share price**, in the **Market** section, and calculate. Leave it blank to
+**Paid: Premium, released on Android only.** Type the current market price in
+**Share Price**, in the **Market** section, and calculate. Leave it blank to
 skip the comparison. The result then shows:
 
 - **Upside vs** the price: how far the estimated value is above (`+`) or below
   (`-`) the price, as a percentage of the price.
-- **Margin of safety**: how far the price is below the estimated value, as a
+- **Margin of Safety**: how far the price is below the estimated value, as a
   percentage of that value. It is left out when the value is not positive.
 - **Reverse DCF**: the rate at which the model is worth exactly the share
   price, with your other assumptions unchanged, next to the rate you assumed.
-  **Solve for** switches between the **High-growth rate** and the
-  **Discount rate**. If no rate the model accepts gives the price, the section
+  **Solve For** switches between the **High-Growth Rate** and the
+  **Discount Rate**. If no rate the model accepts gives the price, the section
   shows `No rate the model accepts gives this price.`
 
 <!-- Verified from: platform/ios/PlainTextDCF/Domains/Valuation/DcfAnalysis.swift [PriceComparison, ImpliedRate] -->
@@ -415,8 +424,8 @@ skip the comparison. The result then shows:
 
 ### Read the Sensitivity Grid
 
-**Paid: Premium, not yet released.** The **Sensitivity** section shows the
-value per share as two assumptions move away from yours. The middle cell, in
+**Paid: Premium, released on Android only.** The **Sensitivity** section shows
+the value per share as two assumptions move away from yours. The middle cell, in
 bold on a shaded background, is your base case. A dash marks a combination the
 model cannot use, such as terminal growth at or above the discount rate. A grid
 too wide for the screen scrolls sideways.
@@ -425,8 +434,8 @@ Tap **Customize Grid** to change it:
 
 | Setting | Choices |
 | --- | --- |
-| **Rows** and **Columns** | **Discount rate**, **Terminal growth**, **High-growth rate**, and, with an exit multiple, **Exit multiple**. Choosing the assumption the other axis uses swaps the two. |
-| **Row step** and **Column step** | 0.1, 0.25, 0.5, 1, 2, or 5: percentage points for a rate, or turns for the exit multiple. |
+| **Rows** and **Columns** | **Discount Rate**, **Terminal Growth**, **High-Growth Rate**, and, with an exit multiple, **Exit Multiple**. Choosing the assumption the other axis uses swaps the two. |
+| **Row Step** and **Column Step** | 0.1, 0.25, 0.5, 1, 2, or 5: percentage points for a rate, or turns for the exit multiple. |
 | **Size** | 3 × 3, 5 × 5, or 7 × 7. |
 | **Show** | **Value per share**, or **Upside vs price** when a share price is entered. |
 
@@ -443,7 +452,7 @@ keeps its own grid settings.
 
 ### Save and Reopen Valuations
 
-**Paid: Premium, not yet released.** Saved valuations are kept on the
+**Paid: Premium, released on Android only.** Saved valuations are kept on the
 device only. They are not sent anywhere and do not sync between devices. If
 Premium ends, they stay on the device and the list opens again once Premium is
 active.
@@ -462,7 +471,9 @@ active.
    **Duplicate** or **Delete**; Android asks before deleting.
 
 **New Valuation** (**New valuation** on Android) in the **Options** menu clears
-the form, with or without Premium. With Premium, if the valuation on screen has
+the form, with or without Premium. Without Premium, the app first asks before it
+erases anything you typed: tap **Erase and Start New** or **Cancel**. With
+Premium, if the valuation on screen has
 unsaved changes, opening another or starting a new one first asks whether to
 **Save and Continue**, **Discard Changes**, or **Cancel**.
 
@@ -503,29 +514,51 @@ subscription keeps working until the end of the paid period.
 
 ### Send Feedback
 
-1. Tap **Send Feedback** (**Send feedback** on Android) in the **Options** menu.
-1. Choose **Email** to open a draft to <feedback@plaintxtoffice.com>, or
-   **Contact Form** (**Contact form** on Android) to open the contact page on
-   plaintxtoffice.com.
+1. Tap **Send Feedback** at the bottom of the form. It is also in the
+   **Options** menu, in **Settings**, and on the **About** screen.
+1. Choose how to send it:
+   - **Report a Bug** or **Request a Feature** to open an email draft to
+     <feedback@plaintxtoffice.com>
+   - **Use the Web Form** to open the
+     [Feedback Form](https://plaintxtoffice.com/feedback/) in your browser, with
+     no email app needed
+1. For a bug, include what you did and what happened.
 
-The email draft lists the app version, your system version, and your device
-model below your message. Nothing is sent until you send it, and your
-valuation inputs are never included. If no email app is set up, the app shows
-the support address instead.
+The subject of the draft says which kind it is, such as
+`PlainTextDCF bug report (iOS)`. The draft lists the app version, your system
+version, and your device model below your message. Nothing is sent until you
+send it, and your valuations are never included. If no email app is set up, the
+app says so and points to the web form.
 
 <!-- Verified from: platform/ios/PlainTextDCF/UI/Links.swift [Feedback] -->
-<!-- Verified from: platform/ios/PlainTextDCF/UI/DcfScreen.swift [emailFeedback] -->
-<!-- Verified from: platform/android/app/src/main/java/com/plaintxtoffice/plaintextdcf/ui/Links.kt [sendFeedback, emailFeedback] -->
+<!-- Verified from: platform/ios/PlainTextDCF/UI/FeedbackView.swift [FeedbackView] -->
+<!-- Verified from: platform/android/app/src/main/java/com/plaintxtoffice/plaintextdcf/ui/Feedback.kt -->
 
 ## Settings and Preferences
 
-The app has no settings screen. Its light or dark appearance follows the
-system setting, and on Android, changing the system theme redraws the screen
-with your values kept. The **Model** choices and the sensitivity grid's setup
-belong to each valuation and are saved with it.
+Tap **Settings** in the **Options** menu. The screen has these rows:
 
-<!-- Verified from: platform/android/app/src/main/java/com/plaintxtoffice/plaintextdcf/ui/Theme.kt [isLightTheme] -->
-<!-- Verified from: platform/android/app/src/main/java/com/plaintxtoffice/plaintextdcf/DcfApplication.kt [workspace] -->
+| Row | What it does | Values | Default |
+| --- | --- | --- | --- |
+| **Appearance** | Sets the colors of the whole app. **System** follows your device's light or dark setting. | **System**, **Light**, **Dark** | **System** |
+| **Send Feedback** | Opens the [Send Feedback](#send-feedback) screen. | None | None |
+| **About** | Opens the About screen. | None | None |
+
+A new **Appearance** applies at once, keeps the values you typed, and is kept
+the next time you open the app.
+
+The **About** screen shows the app's version and build number, with links to the
+app's website, Privacy Policy, Terms of Service, and this manual, and a **Send
+Feedback** row.
+
+The **Model** choices and the sensitivity grid's setup are not in **Settings**.
+They belong to each valuation and are saved with it.
+
+<!-- Verified from: platform/ios/PlainTextDCF/UI/SettingsView.swift [SettingsView] -->
+<!-- Verified from: platform/ios/PlainTextDCF/UI/AboutView.swift [AboutView] -->
+<!-- Verified from: platform/android/app/src/main/java/com/plaintxtoffice/plaintextdcf/ui/Settings.kt -->
+<!-- Verified from: platform/android/app/src/main/java/com/plaintxtoffice/plaintextdcf/ui/About.kt -->
+<!-- Verified from: platform/android/app/src/main/java/com/plaintxtoffice/plaintextdcf/application/Appearance.kt -->
 
 ## Importing and Exporting
 
@@ -557,11 +590,10 @@ After calculating, use the buttons under the result:
 
 - **Share** opens the share sheet with the same plain-text report that **Copy**
   copies. It needs no purchase.
-- **CSV** is part of Premium (paid, not yet released). It opens the share
-  sheet with a CSV file for a spreadsheet, named after
-  the valuation, such as `acme-corp-dcf.csv`. It holds your assumptions, the
-  results, the yearly forecast, and the sensitivity grid as plain numbers to
-  six decimal places.
+- **CSV** is part of Premium (paid, released on Android only). It opens the
+  share sheet with a CSV file for a spreadsheet, named after the valuation, such
+  as `acme-corp-dcf.csv`. It holds your assumptions, the results, the yearly
+  forecast, and the sensitivity grid as plain numbers to six decimal places.
 
 Nothing leaves the device until you choose where to send it in the share
 sheet.
@@ -580,7 +612,8 @@ sheet.
 | **User Guide** | Both | Explains the model, its formulas, and its terms, with a worked example. |
 | **Restore Purchases** / **Restore purchases** | Both | Checks the store for an existing subscription. |
 | **Manage Subscription** / **Manage subscription** | Both | Opens the store's subscription settings. |
-| **Send Feedback** / **Send feedback** | Both | Opens an email draft or the contact form. |
+| **Send Feedback** | Both | Opens the screen for bug reports and feature requests. |
+| **Settings** | Both | Opens the appearance choice, feedback, and About. |
 | **Privacy Policy** / **Privacy policy** | Both | Opens the privacy policy in your browser. |
 | **Load Example** | Both | Fills the form with sample values. |
 | **Calculate DCF** | Both | Calculates the valuation. |
@@ -630,13 +663,13 @@ holds it.
 | --- | --- | --- |
 | A field's name and `enter a number with a decimal point, such as 1234.5 or 1,234.5.` appear | The value is not a number in the accepted format, or uses a decimal comma. | Use a decimal point, as in `1234.5`. Commas may only group thousands. |
 | `High-growth years must be a whole number from 1 to 30.` or `Fade years must be a whole number from 0 to 30.` appears | The year count is empty, has decimals, or is out of range. | Enter a whole number in the range shown. |
-| `This model requires positive starting FCFF.` appears | The latest annual FCFF is zero or negative. | Enter a positive FCFF. The model does not cover turnarounds. |
+| `This model requires a positive starting cash flow.` appears | The latest annual cash flow is zero or negative. | Enter a positive cash flow. The model does not cover turnarounds. |
 | `Terminal growth must be greater than -100% and below the discount rate.` appears | Terminal growth is at or above the discount rate. | Lower terminal growth or raise the discount rate. |
 | `Discount rate must be greater than 0% and no greater than 100%.` appears | The discount rate is 0, negative, or above 100. | Enter a rate as a percentage, such as `9`. |
 | `Use up to 28 digits, 12 decimal places, and amounts no greater than 1,000,000,000,000,000,000.` appears | An amount is too long, too precise, or too large. | Shorten it or use a larger scale, such as millions. |
 | `Cash and debt cannot be negative.` or `Shares outstanding must be greater than zero.` appears | A balance-sheet value is out of range. | Enter 0 or more for cash and debt, and more than 0 for shares. |
-| `Exit multiple must be greater than 0 and no greater than 1,000.` appears | **Terminal value** is **Exit multiple** and the multiple is out of range. | Enter a multiple such as `12`. |
-| The **Calculate WACC** screen shows `Fill in every value above to see the rate.` | A value the chosen weights need is empty. | Fill in each field, or switch **Weights from**. |
+| `Exit multiple must be greater than 0 and no greater than 1,000.` appears | **Terminal Value** is **Exit Multiple** and the multiple is out of range. | Enter a multiple such as `12`. |
+| The **Calculate WACC** screen shows `Fill in every value above to see the rate.` | A value the chosen weights need is empty. | Fill in each field, or switch **Weights From**. |
 | The **Calculate WACC** screen shows a range message, such as `Beta must be from -10 to 10.` or `Tax rate must be from 0% to below 100%.` | A value is outside what the calculation accepts. | Enter a value in the range shown. |
 | **Use as Discount Rate** is unavailable | The calculated rate is not greater than 0% and no greater than 100%. | Check the inputs; the model needs a discount rate in that range. |
 | `Share price must be greater than zero, or blank to leave it out.` appears | The share price is zero or negative. | Enter the market price, or clear the field. |
@@ -688,27 +721,27 @@ prediction or investment advice.
 
 - **Beta**: how strongly a stock's returns move with the market's; the market
   itself has a beta of 1.
-- **Cost of equity**: the yearly return shareholders require.
+- **Cost of Equity**: the yearly return shareholders require.
 - **DCF**: discounted cash flow, a valuation that adds up future cash flows
   discounted to today's value.
-- **Discount rate (WACC)**: the weighted average cost of capital, the yearly
+- **Discount Rate (WACC)**: the weighted average cost of capital, the yearly
   return used to discount future cash flows.
-- **Enterprise value**: the value of the business's operations to all
+- **Enterprise Value**: the value of the business's operations to all
   investors.
-- **Exit multiple**: the number of times the final forecast year's FCFF the
+- **Exit Multiple**: the number of times the final forecast year's cash flow the
   business is assumed to be worth at the end of the forecast.
-- **Equity value**: enterprise value plus cash, minus debt; the value left for
+- **Equity Value**: enterprise value plus cash, minus debt; the value left for
   shareholders.
-- **Fade years**: the years in which growth steps down to terminal growth.
+- **Fade Years**: the years in which growth steps down to terminal growth.
 - **FCFF**: free cash flow to the firm, the cash a business generates before
   debt payments.
-- **Margin of safety**: how far the market price is below the estimated value,
+- **Margin of Safety**: how far the market price is below the estimated value,
   as a percentage of that value.
 - **Present value (PV)**: a future amount discounted to what it is worth today.
 - **Reverse DCF**: finding the assumption at which the model's value equals the
   market price.
-- **Sensitivity grid**: a table of results as two assumptions change.
-- **Terminal growth**: the growth rate assumed to continue forever after the
+- **Sensitivity Grid**: a table of results as two assumptions change.
+- **Terminal Growth**: the growth rate assumed to continue forever after the
   forecast.
-- **Terminal value**: the value of all cash flows after the forecast, at the
+- **Terminal Value**: the value of all cash flows after the forecast, at the
   end of the forecast.

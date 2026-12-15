@@ -1,4 +1,4 @@
-<!-- last_updated: 2026-12-09 -->
+<!-- last_updated: 2026-12-15 -->
 <!-- Authoring guidance: dev-docs/specs/README_SPEC.instructions.md -->
 <!-- rumdl-disable MD033 MD041 -->
 <p align="center">
@@ -14,7 +14,6 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Proprietary-blue" alt="License: Proprietary"></a>
-  <a href="https://plaintxtoffice.com/apps/plain-text-dcf/"><img src="https://img.shields.io/badge/platform-iOS-555555" alt="Platform: iOS"></a>
   <a href="https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintextdcf"><img src="https://img.shields.io/badge/platform-Android-555555" alt="Platform: Android"></a>
 </p>
 
@@ -50,6 +49,7 @@ method.
 - Calculate in decimal to 28 significant digits. Values you enter never leave
   the device unless you copy or share them.
 - Share the report as text. The app keeps the form as you left it.
+- Choose a System, Light, or Dark appearance.
 - **Paid Premium subscription · Android:** a monthly or yearly auto-renewing
   subscription, sold through Google Play, adds the tools below.
   - Look up reported weighted-average diluted shares by ticker in SEC filings
@@ -85,6 +85,12 @@ method.
 
 See the [User Manual](docs/USER_MANUAL.md) for installation, setup, usage, and
 troubleshooting.
+
+## Feedback
+
+To report a bug or request a feature, tap **Send Feedback** in the app, email
+<feedback@plaintxtoffice.com>, or use the
+[Feedback Form](https://plaintxtoffice.com/feedback/).
 
 ## License
 
